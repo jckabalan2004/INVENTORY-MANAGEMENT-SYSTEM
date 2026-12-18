@@ -1,0 +1,200 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: #f5f5f5;
+}
+
+.main-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* ── Sidebar ── */
+.side-bar {
+    background-color: rgb(49, 46, 46);
+    width: 210px;
+    min-height: 100vh;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sidebar-brand {
+    padding: 24px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.side-bar ul {
+    list-style: none;
+    padding: 12px 0;
+}
+
+.side-bar li {
+    cursor: pointer;
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    border-radius: 6px;
+    margin: 2px 8px;
+}
+
+.side-bar a {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    padding: 11px 20px;
+}
+
+.side-bar a:focus,
+.side-bar a:visited {
+    outline: none;
+    color: inherit;
+}
+
+.side-bar li:hover {
+    background-color: rgba(255,255,255,0.08);
+    color: white;
+}
+
+.side-bar li.active {
+    background-color: rgba(255,255,255,0.15);
+    color: white;
+}
+
+/* ── Main content ── */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.header {
+    background-color: white;
+    padding: 18px 28px;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+    font-size: 15px;
+    color: #1a1a1a;
+}
+
+.header-sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: #888;
+}
+
+.content-area {
+    padding: 24px 28px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* ── Summary cards ── */
+.cards-container {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.cards {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 18px 20px;
+}
+
+.card-label {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.card-value {
+    font-size: 26px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.card-sub {
+    font-size: 11px;
+    color: #aaa;
+    margin-top: 4px;
+}
+
+/* ── Table ── */
+.table-section {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table-title {
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 1px solid #e0e0e0;
+    color: #1a1a1a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+thead tr {
+    background-color: #fafafa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+th {
+    padding: 11px 20px;
+    text-align: left;
+    color: #888;
+    font-weight: 500;
+}
+
+td {
+    padding: 12px 20px;
+    color: #1a1a1a;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Badges ── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.badge.pending {
+    background-color: #fff8e1;
+    color: #b8860b;
+}
+
+.badge.delivered {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge.cancelled {
+    background-color: #fdecea;
+    color: #c62828;
+}

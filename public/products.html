@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="products.css">
+    <title>Products — Admin</title>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="side-bar">
+        <div class="sidebar-brand">FeedsAdmin</div>
+        <ul>
+           <li><a href="index.html">Dashboard</a></li>
+            <li class="active"><a href="products.html">Products</a></li>
+            <li><a href="transactions.html">Transactions</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="header">
+            <span>Products</span>
+            <span class="header-sub">Welcome back, Admin</span>
+        </div>
+
+        <div class="content-area">
+
+            <div class="page-toolbar">
+                <div class="stock-legend">
+                    <span class="legend-dot low"></span> Low stock (≤10)
+                    <span class="legend-dot out" style="margin-left:12px"></span> Out of stock
+                </div>
+                <button class="btn-primary" onclick="openCreateModal()">+ Add product</button>
+            </div>
+
+            <div class="table-section">
+                <table id="productsTable">
+                    <thead>
+                        <tr>
+                            <th>Product name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Unit</th>
+                            <th>Available</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody">
+                        <tr><td colspan="6" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Create Modal -->
+<div class="modal-overlay" id="createModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span>Add product</span>
+            <button class="modal-close" onclick="closeModal('createModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Product name</label>
+                <input type="text" id="create-productname" placeholder="e.g. Purina Broiler Starter">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price (₱)</label>
+                    <input type="number" id="create-price" placeholder="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Stock quantity</label>
+                    <input type="number" id="create-stock_quantity" placeholder="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Unit</label>
+                <input type="text" id="create-unit" placeholder="e.g. 50kg sack">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="create-description" rows="3" placeholder="Product description..."></textarea>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="create-is_available" checked>
+                <label for="create-is_available">Available for purchase</label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('createModal')">Cancel</button>
+            <button class="btn-primary" onclick="submitCreate()">Add product</button>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" id="editModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span>Edit product</span>
+            <button class="modal-close" onclick="closeModal('editModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+                <label>Product name</label>
+                <input type="text" id="edit-productname">
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Price (₱)</label>
+                    <input type="number" id="edit-price">
+                </div>
+                <div class="form-group">
+                    <label>Stock quantity</label>
+                    <input type="number" id="edit-stock_quantity">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Unit</label>
+                <input type="text" id="edit-unit">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="edit-description" rows="3"></textarea>
+            </div>
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="edit-is_available">
+                <label for="edit-is_available">Available for purchase</label>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('editModal')">Cancel</button>
+            <button class="btn-primary" onclick="submitEdit()">Save changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="modal modal-sm">
+        <div class="modal-header">
+            <span>Delete product</span>
+            <button class="modal-close" onclick="closeModal('deleteModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to delete <strong id="delete-productname"></strong>? This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('deleteModal')">Cancel</button>
+            <button class="btn-danger" onclick="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/products.js"></script>
+</body>
+</html>

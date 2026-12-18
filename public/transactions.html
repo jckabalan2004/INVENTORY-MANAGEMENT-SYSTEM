@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="products.css">
+    <title>Transactions — Admin</title>
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="side-bar">
+        <div class="sidebar-brand">FeedsAdmin</div>
+        <ul>
+           <li><a href="index.html">Dashboard</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li class="active"><a href="transactions.html">Transactions</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="header">
+            <span>Transactions</span>
+            <span class="header-sub">Welcome back, Admin</span>
+        </div>
+
+        <div class="content-area">
+
+            <div class="page-toolbar">
+                <div class="stock-legend">Record stock coming in (restock) or going out (sale / use)</div>
+                <button class="btn-primary" onclick="openTransactionModal()">+ New transaction</button>
+            </div>
+
+            <div class="table-section">
+                <table id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsBody">
+                        <tr><td colspan="5" class="loading-row">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Transaction Modal -->
+<div class="modal-overlay" id="transactionModal">
+    <div class="modal">
+        <div class="modal-header">
+            <span>New transaction</span>
+            <button class="modal-close" onclick="closeModal('transactionModal')">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Product</label>
+                <select id="transaction-productid"></select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Type</label>
+                    <select id="transaction-type">
+                        <option value="IN">Stock in</option>
+                        <option value="OUT">Stock out</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="transaction-quantity" placeholder="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Note (optional)</label>
+                <input type="text" id="transaction-note" placeholder="e.g. Delivery from supplier">
+            </div>
+            <p id="transaction-error" style="color:#c62828; font-size:13px;"></p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closeModal('transactionModal')">Cancel</button>
+            <button class="btn-primary" onclick="submitTransaction()">Record</button>
+        </div>
+    </div>
+</div>
+
+<script src="js/transactions.js"></script>
+</body>
+</html>
